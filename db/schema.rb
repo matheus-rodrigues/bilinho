@@ -10,24 +10,27 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_12_17_131651) do
+ActiveRecord::Schema[8.0].define(version: 2026_01_05_194601) do
   create_table "alumns", force: :cascade do |t|
     t.string "name"
-    t.string "cpf"
+    t.string "cpf", null: false
     t.date "birthday"
-    t.string "phone_number"
-    t.string "gender"
-    t.string "payment_method"
+    t.string "phone_number", null: false
+    t.string "gender", null: false
+    t.string "payment_method", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["cpf"], name: "index_alumns_on_cpf", unique: true
+    t.index ["phone_number"], name: "index_alumns_on_phone_number", unique: true
   end
 
   create_table "educational_institutions", force: :cascade do |t|
     t.string "name"
-    t.string "cnpj"
-    t.string "institution_type"
+    t.string "cnpj", null: false
+    t.string "institution_type", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["cnpj"], name: "index_educational_institutions_on_cnpj", unique: true
   end
 
   create_table "enrollments", force: :cascade do |t|

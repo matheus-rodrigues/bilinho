@@ -43,6 +43,7 @@ group :development, :test do
   gem "ffaker", "~> 2.21"
   gem "rspec-rails", "~> 6.0.0"
   gem "rswag-specs"
+  gem 'factory_bot_rails'
   gem "rubocop"
 
 group :test do
