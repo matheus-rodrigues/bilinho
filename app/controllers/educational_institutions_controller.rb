@@ -46,6 +46,6 @@ class EducationalInstitutionsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def educational_institution_params
-      params.expect(educational_institution: [ :name, :cnpj, :type ])
+      params.expect(educational_institution: [ :name, :cnpj, :institution_type ])
     end
 end

@@ -1,9 +1,9 @@
 Rails.application.routes.draw do
   mount Rswag::Api::Engine => "/api-docs"
   mount Rswag::Ui::Engine => "/api-docs"
-  resources :payments
+  resources :payments, except: [:create]
   resources :enrollments
-  resources :alumns
+  resources :students, except: [:destroy]
   resources :educational_institutions
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

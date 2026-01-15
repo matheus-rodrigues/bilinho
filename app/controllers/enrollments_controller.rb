@@ -46,6 +46,6 @@ class EnrollmentsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def enrollment_params
-      params.expect(enrollment: [ :total_value, :max_payments, :due_day, :course, :educational_institution_id, :alumn_id ])
+      params.expect(enrollment: [ :total_value, :max_payments, :due_day, :course, :educational_institution_id, :student_id ])
     end
 end

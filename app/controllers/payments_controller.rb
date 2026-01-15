@@ -4,7 +4,11 @@ class PaymentsController < ApplicationController
   # GET /payments
   def index
     @payments = Payment.all
-
+    if params[:student_id]
+      @payments = @payments
+                    .joins(:enrollment)
+                    .where(enrollments: { student_id: params[:student_id] })
+    end
     render json: @payments
   end
 
